@@ -42,9 +42,9 @@ define KernelPackage/${PKG_NAME}/install
 	$(INSTALL_DIR) $(1)/lib/modules/bt
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/pwr/btpower.ko $(1)/lib/modules/bt/
 	$(INSTALL_DIR) $(1)/etc/init.d
-	$(INSTALL_DIR) $(1)/etc/initscripts
+	$(INSTALL_DIR) $(1)/usr/bin
 	$(INSTALL_BIN) ./files/bt-dlkm.init $(1)/etc/init.d
-	$(INSTALL_BIN) ./files/start_bt_le.sh $(1)/etc/initscripts
+	$(INSTALL_BIN) ./files/start_bt_le.sh $(1)/usr/bin
 endef
 
 $(eval $(call KernelPackage,${PKG_NAME}))
