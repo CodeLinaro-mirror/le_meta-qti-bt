@@ -50,7 +50,9 @@ case "$1" in
   else
     echo "exit due to no btpower.ko"
   fi
-  if [ -e /sys/bus/platform/drivers/bt_fm_slim ]; then
+  # TODO: JRT revisit - use the module state because bt_fm_slim registers a
+  # SLIMbus driver, so no platform-driver directory is created for it.
+  if [ -e /sys/module/bt_fm_slim ]; then
 	echo "bt_fm_slim has already resided in kernel."
   elif [ -e ${BLUETOOTH_FM_SLIM_EXTRA_MODULE_PATH} ]; then
 	insmod ${BLUETOOTH_FM_SLIM_EXTRA_MODULE_PATH}
@@ -73,6 +75,5 @@ case "$1" in
   echo "Usage: $0 start"
   exit 1
 esac
-
 
 
