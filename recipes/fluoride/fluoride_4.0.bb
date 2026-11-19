@@ -48,7 +48,7 @@ EXTRA_OECONF = " \
                 --with-zlib \
                 --enable-target=${BASEMACHINE} \
                 --enable-rome=${BASEPRODUCT} \
-                --enable-static=yes \
+                --enable-static-link=yes \
                "
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
