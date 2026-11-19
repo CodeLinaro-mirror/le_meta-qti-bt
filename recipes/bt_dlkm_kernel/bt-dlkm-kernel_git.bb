@@ -28,10 +28,10 @@ do_compile() {
 
     cd ${KERNEL_PLATFORM_PATH}
 
-    KBUILD_OPTIONS+="CONFIG_BTFM_SLIM=m" \
-    MODULE_MSM_BT_POWER=m \
-    KBUILD_EXTRA_SYMBOLS=${STAGING_DIR_HOST}/lib/modules/${KERNEL_VERSION}/cnsswlan-kernel/Module.symvers \
-    BUILD_CONFIG=msm-kernel/${KERNEL_CONFIG} \
+    TARGET_BOARD_PLATFORM=${TARGET_BOARD_PLATFORM} \
+    VARIANT=${KERNEL_DEFCONFIG_VARIANT} \
+    ENABLE_DDK_BUILD=true \
+    BUILD_CONFIG=${KERNEL_BUILD_CONFIG} \
     EXT_MODULES=${EXT_MODULES} \
     ROOTDIR=${WORKDIR}/ \
     KERNEL_KIT=${KERNEL_PREBUILT_PATH} \
@@ -41,9 +41,10 @@ do_compile() {
     ./build/build_module.sh
 }
 
+do_install[cleandirs] += "${S}/unstripped"
 do_install() {
     install -d ${S}/unstripped
-    install -m 0755 `find ${S} -name *.ko` -D ${S}/unstripped
+    install -m 0755 `find ${S} -name '*.ko'` -D ${S}/unstripped
 
     install -d ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}
 
@@ -70,8 +71,8 @@ do_install() {
 do_install:append:kalama() {
     install -d ${D}${sysconfdir}/initscripts
     install -d ${D}${systemd_unitdir}/system/multi-user.target.wants/
-    install -m 755 ${WORKDIR}/bt_dlkm ${D}${sysconfdir}/initscripts
-    install -m 0644 ${WORKDIR}/bt_dlkm.service -D ${D}${systemd_unitdir}/system/bt_dlkm.service
+    install -m 755 ${UNPACKDIR}/bt_dlkm ${D}${sysconfdir}/initscripts
+    install -m 0644 ${UNPACKDIR}/bt_dlkm.service -D ${D}${systemd_unitdir}/system/bt_dlkm.service
     cd ${D}${systemd_unitdir}/system/multi-user.target.wants/ && ln -s ../bt_dlkm.service bt_dlkm.service
 }
 
@@ -93,7 +94,9 @@ do_install:append:qcm4325-mtp() {
 
 do_deploy() {
     install -d ${DEPLOYDIR}/kernel_modules
-    install -m 0755 ${S}/unstripped/*.ko ${DEPLOYDIR}/kernel_modules
+    for module in ${MODULE_LIST}; do
+        install -m 0755 ${S}/unstripped/${module} ${DEPLOYDIR}/kernel_modules/${module}
+    done
 }
 
 addtask do_deploy after do_install
