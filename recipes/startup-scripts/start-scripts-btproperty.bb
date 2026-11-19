@@ -18,14 +18,14 @@ FILES:${PN} += "${systemd_unitdir}/system/"
 
 do_install:append() {
        if ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'true', 'false', d)}; then
-        install -m 0755 ${WORKDIR}/start_btproperty -D ${D}${sysconfdir}/initscripts/${INITSCRIPT_NAME}
+        install -m 0755 ${UNPACKDIR}/start_btproperty -D ${D}${sysconfdir}/initscripts/${INITSCRIPT_NAME}
         install -d ${D}/etc/systemd/system/
-        install -m 0644 ${WORKDIR}/btproperty.service -D ${D}/etc/systemd/system/btproperty.service
+        install -m 0644 ${UNPACKDIR}/btproperty.service -D ${D}/etc/systemd/system/btproperty.service
         install -d ${D}/etc/systemd/system/multi-user.target.wants/
         # enable the service for multi-user.target
         ln -sf /etc/systemd/system/btproperty.service \
               ${D}/etc/systemd/system/multi-user.target.wants/btproperty.service
        else
-        install -m 0755 ${WORKDIR}/start_btproperty -D ${D}${sysconfdir}/init.d/${INITSCRIPT_NAME}
+        install -m 0755 ${UNPACKDIR}/start_btproperty -D ${D}${sysconfdir}/init.d/${INITSCRIPT_NAME}
        fi
 }
