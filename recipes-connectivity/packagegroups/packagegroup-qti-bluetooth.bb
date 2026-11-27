@@ -22,4 +22,5 @@ RDEPENDS:${PN} = "\
     bt-dlkm-kernel \
     hidl-client \
     bthost-ipc \
+    bt-cert \
 "
