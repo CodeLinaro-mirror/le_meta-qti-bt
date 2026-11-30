@@ -8,6 +8,7 @@ inherit linux-kernel-base deploy
 
 FILESEXTRAPATHS:prepend := "${WORKSPACE}:"
 SRC_URI     =  "file://vendor/qcom/opensource/bt-kernel/"
+SRC_URI    +=  "file://wlan/platform/"
 SRC_URI    +=  "file://bt_dlkm"
 SRC_URI    +=  "file://bt_dlkm.service"
 S = "${UNPACKDIR}/vendor/qcom/opensource/bt-kernel"
@@ -27,6 +28,10 @@ do_compile[cleandirs] += "${INTERMEDIATE_KERNEL_PATH}"
 do_compile() {
 
     cd ${KERNEL_PLATFORM_PATH}
+	
+     # bt-kernel BUILD.bazel depends on //wlan/platform. Make the unpacked
+     # WLAN Bazel package visible from the kernel-platform Bazel workspace.
+     ln -sfn ${UNPACKDIR}/wlan ${KERNEL_PLATFORM_PATH}/wlan
 
     TARGET_BOARD_PLATFORM=${TARGET_BOARD_PLATFORM} \
     VARIANT=${KERNEL_DEFCONFIG_VARIANT} \
