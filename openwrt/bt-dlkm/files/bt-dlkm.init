@@ -7,7 +7,7 @@ START=13
 STOP=86
 
 start() {
-	/etc/initscripts/start_bt_le.sh start
+	/usr/bin/start_bt_le.sh start
 }
 
 stop() {
